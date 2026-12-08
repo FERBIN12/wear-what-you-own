@@ -1,0 +1,122 @@
+{
+ "about": "Pre-computed try-ons for the static demo, looked up by person + garment SHA-256 (then title). mock=true entries are placeholders; mock=false entries are cached Clothsy results.",
+ "entries": [
+  {
+   "key": "8f2533d893c7ece0a10d2a44af5f7525f125e85b4f8667ca1c6dba64a5e1475d-mock",
+   "file": "8f2533d893c7ece0a10d2a44af5f7525f125e85b4f8667ca1c6dba64a5e1475d-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "15724cc9eceb996c2bdbe4b1a6a59c9ab88dfbf0a71cc3162d3afc155994ca1b",
+   "title": "White long-sleeve tee"
+  },
+  {
+   "key": "8279b7a6ed0780c4971f28127c08ae243610f504ec3cf5982aacf5f2294a8218-mock",
+   "file": "8279b7a6ed0780c4971f28127c08ae243610f504ec3cf5982aacf5f2294a8218-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "5d42eaf6d98ac7d4d4105717440c17fdba9300ac243ac1ed21ee24445215881c",
+   "title": "Navy knit top"
+  },
+  {
+   "key": "16cd11f41f113553b6b033c9eb85b2a136e6cf674e7037b9675622674fb9fbfe-mock",
+   "file": "16cd11f41f113553b6b033c9eb85b2a136e6cf674e7037b9675622674fb9fbfe-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "c735c0b79ed16ad873255a0e824473c3cc05e92a57f7e24bd87f0a84554d5064",
+   "title": "Mustard long-sleeve top"
+  },
+  {
+   "key": "3969574c028ad3d8861fb69ea05c930eec1a15427edb734b4c385edb91dbacbe-mock",
+   "file": "3969574c028ad3d8861fb69ea05c930eec1a15427edb734b4c385edb91dbacbe-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "460a48eaee7e93ae73152e917d52372e79fa4bc9cb623798ec9e3a23aa794eda",
+   "title": "Charcoal trousers"
+  },
+  {
+   "key": "761428712f938ffcd7c0274328acf6bde5d5f69c75795670c5eee661cce0f799-mock",
+   "file": "761428712f938ffcd7c0274328acf6bde5d5f69c75795670c5eee661cce0f799-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "4345aca65a1cd6a213cf31da808c3ed0d0d51125dc7f961fca85cafd7389fad3",
+   "title": "Light blue straight jeans"
+  },
+  {
+   "key": "8ef4319b778de2b02b6270697fbc39dc63407132b77e22bf18a362fd1d5f845b-mock",
+   "file": "8ef4319b778de2b02b6270697fbc39dc63407132b77e22bf18a362fd1d5f845b-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "1c7a3e88350253a87ee541363aad3c3b83ff21402e7e77024d581499275a4a52",
+   "title": "Burgundy midi dress"
+  },
+  {
+   "key": "fc79f9588d01b53e89fe1bcf547f0f601736efae9f4dde106d1fe660bf39982a-mock",
+   "file": "fc79f9588d01b53e89fe1bcf547f0f601736efae9f4dde106d1fe660bf39982a-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "05d8d1c6548cf140245dd92a7c2239953319ce497633ddd9c9bba41147eca213",
+   "title": "Beige wool coat"
+  },
+  {
+   "key": "eec9c0252186d00b94f1e8b5d2cbe6295ab047296d2f45fa63f0f64a7c1c0d76-mock",
+   "file": "eec9c0252186d00b94f1e8b5d2cbe6295ab047296d2f45fa63f0f64a7c1c0d76-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "bf25e9330064633f9b1a15e3cb57acf743a18c52c4c1e216aca2d81fc3e1589c",
+   "title": "Black leather shoes"
+  },
+  {
+   "key": "5461d813f9b60e57edb310280ef19a4aa42e89509e4c78479459c80da5f97b0c-mock",
+   "file": "5461d813f9b60e57edb310280ef19a4aa42e89509e4c78479459c80da5f97b0c-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "062601b269dc9646b4eed5fcff5dad67aa2d3359c512224ab4ba74641d8c54f1",
+   "title": "White canvas sneakers"
+  },
+  {
+   "key": "3fc05641d869514508d65dc156dfede4854b89291bff38c88302b49a7ca562f3-mock",
+   "file": "3fc05641d869514508d65dc156dfede4854b89291bff38c88302b49a7ca562f3-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "474e55e1716f22c36f515c551d3936360b5cfcce6336c5575afeb60137bef560",
+   "title": "Olive long-sleeve top"
+  },
+  {
+   "key": "9745faef780e772e8c0770669ea1c1c668736281ace26ebd325abce5017de92c-mock",
+   "file": "9745faef780e772e8c0770669ea1c1c668736281ace26ebd325abce5017de92c-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "f1d95d565b1b9caa5a50b38613661d98de5d8cfb8537a34cfc8ec26fa4399f13",
+   "title": "Purple long-sleeve top"
+  },
+  {
+   "key": "cc15334b50319ba5786c2442bb7f09832f1b64db2c7581610ad0d2354b28d6cd-mock",
+   "file": "cc15334b50319ba5786c2442bb7f09832f1b64db2c7581610ad0d2354b28d6cd-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "0feeb57b3dd987a1adec059615c056714bb96f73f9cfca4f1305a2616def3221",
+   "title": "Teal straight trousers"
+  },
+  {
+   "key": "3af336c3ed4cfdf7b712025b2e8fe1866532b44e41a471e748209b39935d93f5-mock",
+   "file": "3af336c3ed4cfdf7b712025b2e8fe1866532b44e41a471e748209b39935d93f5-mock.png",
+   "mock": true,
+   "source": "MOCK placeholder from app/clothsy.py MockClient",
+   "person_sha256": "278b66032022e8fa4a96a8c7d5bd135728d3bc7c365d9d503053ccff7330ae83",
+   "garment_sha256": "d0246edcf9ea0a4a9d4b5b47404893f9c8feef74dd3ec679e68c14c29b8f99ec",
+   "title": "Camel wool coat"
+  }
+ ]
+}
