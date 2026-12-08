@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wear What You Own</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">W</span><div><h1>Wear What You Own</h1><p>Your closet first. Buy only what completes it.</p></div></div>
+  <span id="mode" class="pill" role="status"></span>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="t-closet" aria-controls="p-closet" aria-selected="true">Closet</button>
+  <button role="tab" id="t-outfits" aria-controls="p-outfits" aria-selected="false" tabindex="-1">Outfits</button>
+  <button role="tab" id="t-complete" aria-controls="p-complete" aria-selected="false" tabindex="-1">Complete the look</button>
+  <button role="tab" id="t-me" aria-controls="p-me" aria-selected="false" tabindex="-1">My photo</button>
+</nav>
+<main id="main">
+<section id="p-closet" role="tabpanel" aria-labelledby="t-closet">
+  <div class="split">
+    <form id="add-form" class="card form" aria-label="Add a garment you own">
+      <h2>Add a piece you own</h2>
+      <label>Photo (flat-lay on a light background works best)<input type="file" name="image" accept="image/png,image/jpeg" required></label>
+      <label>Title<input name="title" required maxlength="80" placeholder="Navy knit top"></label>
+      <label>Category<select name="category" required><option>top</option><option>bottom</option><option>outer</option><option>dress</option><option>shoes</option></select></label>
+      <label>Tags (comma separated)<input name="tags" placeholder="work, church, casual"></label>
+      <label>Price paid ($, for cost per wear)<input name="price" type="number" min="0" step="0.01"></label>
+      <button class="primary">Add to closet</button>
+      <p class="hint">Colour is detected from the photo automatically.</p>
+    </form>
+    <div>
+      <div class="row between"><h2>Your closet <span id="count" class="muted"></span></h2><p class="muted" id="cpw-total"></p></div>
+      <ul id="closet" class="grid" aria-live="polite"></ul>
+    </div>
+  </div>
+</section>
+<section id="p-outfits" role="tabpanel" aria-labelledby="t-outfits" hidden>
+  <form id="outfit-form" class="row filters" aria-label="Outfit filters">
+    <label>Weather<select name="weather"><option value="mild">Mild</option><option value="cold">Cold</option><option value="hot">Hot</option></select></label>
+    <label>Occasion<select name="occasion"><option value="">Any</option><option>work</option><option>casual</option><option>church</option></select></label>
+    <button class="primary">Suggest outfits</button>
+  </form>
+  <ol id="outfits" class="looks" aria-live="polite"></ol>
+</section>
+<section id="p-complete" role="tabpanel" aria-labelledby="t-complete" hidden>
+  <div class="split">
+    <form id="cand-form" class="card form" aria-label="Check a garment before buying">
+      <h2>Thinking of buying something?</h2>
+      <label>Product image<input type="file" name="image" accept="image/png,image/jpeg" required></label>
+      <label>Product title<input name="title" required maxlength="80" placeholder="Olive long-sleeve top"></label>
+      <label>Category<select name="category"><option>top</option><option>bottom</option><option>outer</option><option>dress</option><option>shoes</option></select></label>
+      <label>Price ($)<input name="price" type="number" min="0" step="0.01"></label>
+      <button class="primary">Check it against my closet</button>
+    </form>
+    <div id="verdict" aria-live="polite"><div class="empty card">Paste a product you are considering. We count the outfits it completes with what you already own, then let you try it on next to a piece you own.</div></div>
+  </div>
+</section>
+<section id="p-me" role="tabpanel" aria-labelledby="t-me" hidden>
+  <div class="split">
+    <form id="me-form" class="card form" aria-label="Your photo for try-on">
+      <h2>Your photo for try-on</h2>
+      <label>Full-body photo of you (JPEG or PNG, up to 4 MB)<input type="file" name="image" accept="image/png,image/jpeg" required></label>
+      <label class="check"><input type="checkbox" name="consent" required> I am 18 or older, this is a photo of me, and I agree to it being processed by Clothsy AI to create try-on images.</label>
+      <button class="primary">Save photo</button>
+      <p class="hint">Your photo stays on this server and is sent only to the Clothsy try-on API.</p>
+    </form>
+    <div class="card"><h3>Current photo</h3><div id="me-status" class="muted">None yet.</div>
+      <button id="mannequin" class="ghost" type="button">Use a drawn mannequin (demo, mock mode)</button></div>
+  </div>
+</section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

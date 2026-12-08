@@ -1,0 +1,16 @@
+.env
+node_modules/
+__pycache__/
+*.mp4
+*.png
+*.jpg
+*.webm
+media/
+shots/
+.venv/
+data/
+.pytest_cache/
+# private working notes, not for the public repo
+PLAN.md
+STATE.md
+CLOTHSY_API_NOTES.txt
