@@ -3,6 +3,10 @@
 A digital closet and outfit planner that helps you get more out of the clothes you already have,
 and buy only what completes them. HackTheFashion Global'26, Styling & Wardrobe track.
 
+![Closet](docs/01-closet.png)
+
+Screenshots are from mock mode (drawn demo garments, a drawn mannequin, placeholder try-ons marked MOCK).
+
 ## What it does
 
 - **Closet.** Add photos of garments you own (title, category: top / bottom / outer / dress / shoes, tags, price).
@@ -14,6 +18,10 @@ and buy only what completes them. HackTheFashion Global'26, Styling & Wardrobe t
   completes ("Goes with 7 things you own") and shows a return-risk note when it matches nothing.
   Then it runs a Clothsy virtual try-on of that product on your photo, side by side with an owned piece of the same category.
 - **Wear log and cost per wear.** "Wore today" on a piece or a whole outfit; each item shows its cost per wear.
+
+| Outfits | Complete the look |
+|---|---|
+| ![Outfits](docs/02-outfits.png) | ![Complete the look](docs/03-complete-the-look.png) |
 
 ## How Clothsy is used
 

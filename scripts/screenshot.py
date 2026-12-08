@@ -32,6 +32,8 @@ with sync_playwright() as p:
     pg.check("#tryon-consent")
     pg.click("#go-tryon")
     pg.wait_for_selector("#s2 .ailabel", timeout=20000)
+    pg.wait_for_function("!document.querySelector('#toast').classList.contains('show')", timeout=8000)
+    pg.wait_for_timeout(800)  # let the toast fade-out transition finish
     pg.screenshot(path=str(out / "3_complete_the_look.png"), full_page=True)
     print("labels:", pg.locator(".ailabel").all_inner_texts(), "js errors:", errors)
     b.close()
