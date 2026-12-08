@@ -5,6 +5,10 @@ and buy only what completes them. HackTheFashion Global'26, Styling & Wardrobe t
 
 ![Closet](docs/01-closet.png)
 
+**Try it:** https://ferbin12.github.io/wear-what-you-own/ is a static demo that runs the closet, outfit rules, complete-the-look,
+wear log and consent gate entirely in your browser (data stays in localStorage, photos are never uploaded); it makes no
+Clothsy calls, so its try-ons are pre-computed MOCK placeholders for the demo garments and the drawn mannequin only.
+
 Screenshots are from mock mode (drawn demo garments, a drawn mannequin, placeholder try-ons marked MOCK).
 
 ## What it does
@@ -53,7 +57,13 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Live try-ons: put `CLOTHSY_API_KEY=...` in `.env` and start with `CLOTHSY_MOCK=0 .venv/bin/python -m app.server`.
 
-Tests: `.venv/bin/python -m pytest -q`
+Tests: `.venv/bin/python -m pytest -q` (the parity tests need `node` and check that the browser port of the rules in
+`static/demo_rules.js` gives the same outfits, reasons and counts as `app/outfits.py`).
+
+Static demo: `.venv/bin/python scripts/build_pages.py` writes `web/` (serve it with any static server);
+`scripts/deploy_pages.sh` pushes it to the `gh-pages` branch. `static/demo_api.js` answers the SPA's `api/*` calls in the
+browser and is loaded only in that build. Try-ons come from `web/demo/tryons/manifest.json`; `--real-cache data/tryons`
+adds real cached Clothsy results for the same demo pairs when they exist.
 
 ## Stack
 
