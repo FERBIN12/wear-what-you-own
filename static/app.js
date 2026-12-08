@@ -16,7 +16,8 @@ const fileToDataURL = (f) => new Promise((ok, no) => {
   if (f.size > 4 * 1024 * 1024) return no(new Error("Image must be 4 MB or smaller"));
   const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(f);
 });
-const img = (it) => `/files/uploads/${encodeURIComponent(it.image)}`;
+// image_url is set by the static demo (static/demo_api.js); the server version uses its /files route.
+const img = (it) => it.image_url || `files/uploads/${encodeURIComponent(it.image)}`;
 const byId = (id) => ITEMS.find((i) => i.id === id);
 
 // ---- tabs (arrow keys move between tabs)
@@ -35,7 +36,7 @@ tabs.forEach((t, i) => {
 });
 
 async function loadStatus() {
-  STATUS = await api("/api/status");
+  STATUS = await api("api/status");
   const m = $("#mode");
   m.classList.toggle("mock", STATUS.mock);
   m.textContent = STATUS.mock ? "Mock mode: try-ons are placeholders" : `Live Clothsy AI${STATUS.credits != null ? ` · ${STATUS.credits} credits` : ""}`;
@@ -44,7 +45,7 @@ async function loadStatus() {
 
 // ---- closet
 async function loadCloset() {
-  ITEMS = (await api("/api/items")).items;
+  ITEMS = (await api("api/items")).items;
   $("#count").textContent = `(${ITEMS.length})`;
   const spent = ITEMS.reduce((s, i) => s + (i.price || 0), 0), wears = ITEMS.reduce((s, i) => s + i.wears, 0);
   $("#cpw-total").textContent = spent ? `$${spent.toFixed(0)} spent · ${wears} wears logged · $${(spent / Math.max(wears, 1)).toFixed(2)} per wear` : "";
@@ -60,15 +61,15 @@ async function loadCloset() {
 $("#closet").addEventListener("click", async (e) => {
   const w = e.target.dataset.wear, d = e.target.dataset.del;
   try {
-    if (w) { await api(`/api/items/${w}/wear`, { method: "POST", body: {} }); toast("Wear logged"); }
-    if (d && confirm("Remove this piece from your closet?")) { await api(`/api/items/${d}`, { method: "DELETE" }); toast("Removed"); }
+    if (w) { await api(`api/items/${w}/wear`, { method: "POST", body: {} }); toast("Wear logged"); }
+    if (d && confirm("Remove this piece from your closet?")) { await api(`api/items/${d}`, { method: "DELETE" }); toast("Removed"); }
     if (w || d) loadCloset();
   } catch (err) { toast(err.message); }
 });
 $("#add-form").addEventListener("submit", async (e) => {
   e.preventDefault(); const f = e.target;
   try {
-    const item = (await api("/api/items", { method: "POST", body: {
+    const item = (await api("api/items", { method: "POST", body: {
       title: f.title.value, category: f.category.value, price: f.price.value,
       tags: f.tags.value.split(","), image: await fileToDataURL(f.image.files[0]) } })).item;
     toast(`Added. Detected colour: ${item.color.name}`); f.reset(); loadCloset();
@@ -89,13 +90,13 @@ async function loadOutfits() {
   el.innerHTML = `<li><span class="spin"></span> Thinking...</li>`;
   await loadCloset();
   const q = new URLSearchParams({ weather: f.weather.value, occasion: f.occasion.value });
-  const { outfits } = await api("/api/outfits?" + q);
+  const { outfits } = await api("api/outfits?" + q);
   el.innerHTML = outfits.length ? outfits.map(lookCard).join("") : `<li class="empty card">Add at least a top, a bottom (or a dress) and shoes.</li>`;
 }
 $("#outfit-form").addEventListener("submit", (e) => { e.preventDefault(); loadOutfits().catch((err) => toast(err.message)); });
 $("#outfits").addEventListener("click", async (e) => {
   const ids = e.target.dataset.wearlook; if (!ids) return;
-  for (const id of ids.split(",")) await api(`/api/items/${id}/wear`, { method: "POST", body: {} });
+  for (const id of ids.split(",")) await api(`api/items/${id}/wear`, { method: "POST", body: {} });
   toast("Logged. These pieces rest for a few days in suggestions."); loadOutfits();
 });
 
@@ -107,7 +108,7 @@ $("#cand-form").addEventListener("submit", async (e) => {
   e.preventDefault(); const f = e.target, v = $("#verdict");
   v.innerHTML = `<div class="card"><span class="spin"></span> Checking against your closet...</div>`;
   try {
-    const r = await api("/api/complete", { method: "POST", body: {
+    const r = await api("api/complete", { method: "POST", body: {
       title: f.title.value, category: f.category.value, price: f.price.value, image: await fileToDataURL(f.image.files[0]) } });
     await loadCloset();
     const c = r.candidate;
@@ -126,7 +127,9 @@ $("#cand-form").addEventListener("submit", async (e) => {
 });
 async function tryOne(item, slot) {
   slot.innerHTML = `<span class="spin"></span> Generating try-on of ${esc(item.title)}...`;
-  const r = await api("/api/tryon", { method: "POST", body: { item_id: item.id, consent: $("#tryon-consent").checked } });
+  let r;
+  try { r = await api("api/tryon", { method: "POST", body: { item_id: item.id, consent: $("#tryon-consent").checked } }); }
+  catch (err) { slot.innerHTML = `<p class="risk" role="alert">${esc(item.title)}: ${esc(err.message)}</p>`; throw err; }
   slot.innerHTML = `<img src="${r.url}" alt="${esc(r.label)}: ${esc(item.title)}"><figcaption><strong>${esc(item.title)}</strong>
     ${r.cached ? " · cached, no credit used" : ` · ${(r.ms / 1000).toFixed(1)} s`}<br><span class="ailabel ${r.mock ? "mock" : ""}">${esc(r.label)}</span></figcaption>`;
 }
@@ -145,11 +148,11 @@ async function runPair(cand, owned) {
 $("#me-form").addEventListener("submit", async (e) => {
   e.preventDefault(); const f = e.target;
   if (!f.consent.checked) { toast("Consent is required"); return; }
-  try { await api("/api/person", { method: "POST", body: { consent: true, image: await fileToDataURL(f.image.files[0]) } }); toast("Photo saved"); f.reset(); loadStatus(); }
+  try { await api("api/person", { method: "POST", body: { consent: true, image: await fileToDataURL(f.image.files[0]) } }); toast("Photo saved"); f.reset(); loadStatus(); }
   catch (err) { toast(err.message); }
 });
 $("#mannequin").addEventListener("click", async () => {
-  try { await api("/api/person/mannequin", { method: "POST" }); toast("Mannequin set"); loadStatus(); } catch (err) { toast(err.message); }
+  try { await api("api/person/mannequin", { method: "POST" }); toast("Mannequin set"); loadStatus(); } catch (err) { toast(err.message); }
 });
 
 loadStatus().then(loadCloset).catch((err) => toast(err.message));
